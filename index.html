@@ -76,7 +76,8 @@
   /* ===== HOME PAGE ===== */
   .hero {
     min-height: 100vh; background: var(--black);
-    display: flex; align-items: center; padding: 0 5%;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
     position: relative; overflow: hidden;
   }
   .hero-bg-pattern {
@@ -86,14 +87,14 @@
     background-size: 60px 60px;
   }
   .hero-glow {
-    position: absolute; width: 600px; height: 600px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(230,184,0,0.12) 0%, transparent 70%);
+    position: absolute; width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(230,184,0,0.10) 0%, transparent 70%);
     top: 50%; left: 55%; transform: translate(-50%, -50%);
     pointer-events: none;
   }
   .hero-inner {
     max-width: 1200px; margin: 0 auto; width: 100%;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
     position: relative; z-index: 2;
   }
   .hero-text {}
@@ -101,44 +102,46 @@
     display: inline-flex; align-items: center; gap: 8px;
     background: rgba(230,184,0,0.12); border: 1px solid rgba(230,184,0,0.3);
     color: var(--yellow); padding: 6px 16px; border-radius: 100px;
-    font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
-    margin-bottom: 28px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 20px;
   }
   .hero-tag::before { content: '◆'; font-size: 0.6rem; }
   .hero-title {
-    font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1.1; color: var(--white);
-    margin-bottom: 24px; font-weight: 900;
+    font-size: clamp(2rem, 4.5vw, 4rem); line-height: 1.15; color: var(--white);
+    margin-bottom: 20px; font-weight: 900;
   }
   .hero-title .accent { color: var(--yellow); display: block; }
   .hero-desc {
-    color: rgba(255,255,255,0.65); font-size: 1.05rem; line-height: 1.75;
-    margin-bottom: 40px; max-width: 480px;
+    color: rgba(255,255,255,0.65); font-size: 0.97rem; line-height: 1.75;
+    margin-bottom: 32px; max-width: 460px;
   }
-  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
   .btn-primary {
     background: var(--yellow); color: var(--black);
-    padding: 14px 32px; border-radius: 4px;
-    font-weight: 700; font-size: 0.88rem; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 14px 28px; border-radius: 4px;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.8px; text-transform: uppercase;
     cursor: pointer; border: none; transition: all var(--transition);
     text-decoration: none; display: inline-block;
   }
   .btn-primary:hover { background: var(--yellow-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(230,184,0,0.35); }
   .btn-outline {
     background: transparent; color: var(--white);
-    padding: 14px 32px; border-radius: 4px;
-    font-weight: 600; font-size: 0.88rem; letter-spacing: 0.8px; text-transform: uppercase;
+    padding: 14px 28px; border-radius: 4px;
+    font-weight: 600; font-size: 0.85rem; letter-spacing: 0.8px; text-transform: uppercase;
     cursor: pointer; border: 1px solid rgba(255,255,255,0.3); transition: all var(--transition);
     text-decoration: none; display: inline-block;
   }
   .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
   .hero-image-wrap {
-    position: relative; display: flex; justify-content: center;
+    position: relative; display: flex; justify-content: center; align-items: center;
   }
   .hero-img-frame {
-    position: relative; width: 380px; height: 480px;
+    position: relative;
+    width: 100%; max-width: 360px;
+    aspect-ratio: 3/4;
   }
   .hero-img-frame::before {
-    content: ''; position: absolute; top: -16px; right: -16px;
+    content: ''; position: absolute; top: -12px; right: -12px;
     width: 100%; height: 100%;
     border: 2px solid rgba(230,184,0,0.4); border-radius: 4px; z-index: 0;
   }
@@ -147,24 +150,24 @@
     border-radius: 4px; position: relative; z-index: 1;
   }
   .hero-badge {
-    position: absolute; bottom: 30px; left: -30px; z-index: 3;
+    position: absolute; bottom: 20px; left: -16px; z-index: 3;
     background: var(--yellow); color: var(--black);
-    padding: 12px 20px; border-radius: 6px;
-    box-shadow: 0 12px 40px rgba(230,184,0,0.4);
+    padding: 10px 16px; border-radius: 6px;
+    box-shadow: 0 8px 28px rgba(230,184,0,0.4);
   }
-  .hero-badge .badge-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; display: block; line-height: 1; }
-  .hero-badge .badge-txt { font-size: 0.7rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
+  .hero-badge .badge-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; display: block; line-height: 1; }
+  .hero-badge .badge-txt { font-size: 0.65rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
   .hero-stats {
     background: var(--black); border-top: 1px solid rgba(255,255,255,0.08);
-    padding: 60px 5%;
+    padding: 48px 5%;
   }
   .hero-stats-inner {
     max-width: 1000px; margin: 0 auto;
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center;
   }
   .stat-item {}
-  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 900; color: var(--yellow); line-height: 1; }
-  .stat-label { color: rgba(255,255,255,0.5); font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 8px; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 900; color: var(--yellow); line-height: 1; }
+  .stat-label { color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 1.2px; text-transform: uppercase; margin-top: 8px; }
 
   /* SERVICES PREVIEW */
   .section { padding: 100px 5%; }
@@ -493,32 +496,116 @@
   .reveal-delay-4 { transition-delay: 0.4s; }
 
   /* RESPONSIVE */
+  /* ── RESPONSIVE ── */
+
+  /* Tablet: 768px – 1024px */
   @media (max-width: 1024px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 60px; }
+    .hero { padding: 90px 5% 60px; min-height: auto; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
     .hero-image-wrap { order: -1; }
-    .hero-img-frame { width: 280px; height: 360px; }
-    .hero-badge { left: 0; }
+    .hero-img-frame { max-width: 280px; margin: 0 auto; }
+    .hero-badge { left: 0; bottom: 16px; }
+    .hero-stats-inner { grid-template-columns: repeat(4,1fr); gap: 20px; }
     .about-inner { grid-template-columns: 1fr; }
     .about-img-frame { max-width: 100%; }
     .services-detailed-grid { grid-template-columns: 1fr; }
-    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
     .pricing-card.featured { transform: none; }
     .contact-inner { grid-template-columns: 1fr; }
     .direct-contact-grid { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr 1fr; }
   }
+
+  /* Mobile: ≤ 768px */
   @media (max-width: 768px) {
+    /* Nav */
     .nav-links { display: none; }
     .hamburger { display: flex; }
-    .hero-stats-inner { grid-template-columns: repeat(2, 1fr); }
-    .services-grid { grid-template-columns: 1fr; }
-    .values-grid { grid-template-columns: 1fr; }
+
+    /* Hero — primary fix */
+    .hero {
+      padding: 88px 4% 52px;
+      min-height: 100svh;
+      align-items: flex-start;
+    }
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 32px;
+      text-align: center;
+    }
+    .hero-image-wrap { order: -1; }
+    .hero-img-frame {
+      max-width: 220px;
+      margin: 0 auto;
+    }
+    .hero-img-frame::before {
+      top: -8px; right: -8px;
+    }
+    .hero-badge {
+      left: 50%; transform: translateX(-50%);
+      bottom: -18px;
+      white-space: nowrap;
+    }
+    .hero-image-wrap { padding-bottom: 28px; } /* room for badge */
+    .hero-text { padding: 0 4px; }
+    .hero-tag { font-size: 0.68rem; padding: 5px 12px; margin-bottom: 14px; }
+    .hero-title { font-size: clamp(1.75rem, 7vw, 2.4rem); margin-bottom: 14px; line-height: 1.2; }
+    .hero-desc { font-size: 0.9rem; margin-bottom: 24px; max-width: 100%; }
+    .hero-cta { justify-content: center; gap: 12px; }
+    .btn-primary, .btn-outline { padding: 13px 22px; font-size: 0.8rem; width: 100%; text-align: center; }
+
+    /* Stats */
+    .hero-stats { padding: 36px 4%; }
+    .hero-stats-inner {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .stat-num { font-size: 1.9rem; }
+    .stat-label { font-size: 0.68rem; letter-spacing: 0.8px; }
+
+    /* Section spacing */
+    .section { padding: 64px 4%; }
+    .section-title { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+
+    /* Services grid on home */
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    .service-card { padding: 28px 20px; }
+
+    /* CTA banner */
+    .cta-banner { padding: 56px 4%; }
+    .cta-banner h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+
+    /* Why-choose mini cards */
+    .why-grid-home { grid-template-columns: 1fr !important; }
+
+    /* Values grid */
+    .values-grid { grid-template-columns: 1fr; gap: 16px; }
+
+    /* Form */
     .form-row { grid-template-columns: 1fr; }
-    .contact-form-wrap { padding: 28px 20px; }
-    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
-    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
-    .wa-float { bottom: 20px; right: 20px; width: 52px; height: 52px; }
-    .wa-float svg { width: 26px; height: 26px; }
+    .contact-form-wrap { padding: 24px 16px; }
+
+    /* Footer */
+    .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+
+    /* WhatsApp float */
+    .wa-float { bottom: 18px; right: 18px; width: 50px; height: 50px; }
+    .wa-float svg { width: 24px; height: 24px; }
+    .wa-tooltip { display: none; }
+  }
+
+  /* Small mobile: ≤ 420px */
+  @media (max-width: 420px) {
+    .hero { padding: 84px 4% 44px; }
+    .hero-img-frame { max-width: 180px; }
+    .hero-title { font-size: clamp(1.55rem, 8vw, 2rem); }
+    .hero-stats-inner { gap: 14px; }
+    .stat-num { font-size: 1.6rem; }
+    .hero-cta { flex-direction: column; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; }
+    .direct-contact-card .dc-value { font-size: 0.82rem; }
+    nav { padding: 0 4%; }
   }
 </style>
 </head>
@@ -657,7 +744,7 @@
     <div style="max-width:900px; margin:0 auto; text-align:center;">
       <div class="section-label" style="justify-content:center;" >Why Choose Me</div>
       <h2 class="section-title reveal">The Paulo Digitals Difference</h2>
-      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; text-align:left;">
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:48px; text-align:left;" class="why-grid-home">
         <div class="reveal" style="background:var(--white); padding:28px; border-radius:8px; border-top:3px solid var(--yellow);">
           <div style="font-size:1.6rem; margin-bottom:12px;">🎯</div>
           <h4 style="margin-bottom:8px; font-size:1rem;">Results-Driven</h4>
@@ -961,7 +1048,7 @@
         </div>
         <div class="dc-arrow">→</div>
       </a>
-      <a href="mailto:paulmichael19771@gmail.com" class="direct-contact-card email reveal reveal-delay-1">
+      <a href="/cdn-cgi/l/email-protection#037362766f6e6a606b62666f323a34343243646e626a6f2d606c6e" class="direct-contact-card email reveal reveal-delay-1">
         <div class="dc-icon-wrap">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
@@ -969,7 +1056,7 @@
         </div>
         <div>
           <div class="dc-label">Send an Email</div>
-          <div class="dc-value">paulmichael19771@gmail.com</div>
+          <div class="dc-value"><span class="__cf_email__" data-cfemail="6b1b0a1e07060208030a0e075a525c5c5a2b0c060a020745080406">[email&#160;protected]</span></div>
         </div>
         <div class="dc-arrow">→</div>
       </a>
@@ -1089,7 +1176,7 @@
           ✅ Message sent! I'll reply to your email within 24 hours. For faster response, WhatsApp me directly.
         </div>
         <div class="form-feedback error-msg" id="cf-error">
-          ❌ Something went wrong. Please try again or email me directly at paulmichael19771@gmail.com
+          ❌ Something went wrong. Please try again or email me directly at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d1a1b0a4bdbcb8b2b9b0b4bde0e8e6e6e091b6bcb0b8bdffb2bebc">[email&#160;protected]</a>
         </div>
       </div>
     </div>
@@ -1153,7 +1240,7 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script>
   // ── EmailJS init (replace with your own keys from emailjs.com) ──
   // SERVICE_ID: your EmailJS service ID  (e.g. "service_abc123")
@@ -1288,19 +1375,4 @@
   // ── Scroll reveal ──
   function initReveal() {
     const reveals = document.querySelectorAll('.page.active .reveal:not(.visible)');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    reveals.forEach(el => observer.observe(el));
-  }
-
-  document.addEventListener('DOMContentLoaded', initReveal);
-</script>
-
-</body>
-</html>
+    const observer = new Int
